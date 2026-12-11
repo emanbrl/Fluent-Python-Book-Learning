@@ -61,7 +61,7 @@ class Book:
         self.author = author
 
     def describe(self):
-        return f"The book is titled {self.title}, it's author is {self.author}"
+        return f"The book is titled {self.title}, and its author is {self.author}"
 
 
 book1 = Book("Fluent Python", "Luciano Ramalho")
@@ -141,12 +141,23 @@ class Vector:
 
     def __mul__(self, scalar):
         return Vector(self.x * scalar, self.y * scalar)
-
+    
+    def __rmul__(self, scalar):
+        return self * scalar
+    
+    def __bool__(self):
+        return bool(self.x or self.y)
     
 
 v1 = Vector(3, 4)
-v2 = Vector(2, 1)
+v2 = Vector(0, 0)
 
 print(v1 + v2)
 
 print(abs(v1))
+print(bool(v1))
+print(bool(v2))
+
+print(v1 * 3)
+print(3 * v1)
+print(v1 + v2)
